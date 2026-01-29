@@ -1,0 +1,24 @@
+{
+  "@context": [
+    "http://www.w3.org/ns/csvw",
+    {
+      "schema": "https://schema.org/",
+      "dcat": "http://www.w3.org/ns/dcat#",
+      "dcterms": "http://purl.org/dc/terms/",
+      "prov": "http://www.w3.org/ns/prov#"
+    }
+  ],
+  "@type": "schema:Dataset",
+  "schema:name": "gpcrdb-ligands",
+  "schema:description": "This dataset contains a comprehensive collection of ligands and their bioactivity results for G protein-coupled receptors (GPCRs), curated from GPCRdb. It aggregates data from multiple sources (e.g., ChEMBL, Guide to Pharmacology, DrugMatrix) providing chemical structures (SMILES), target information (protein families, species), and activity metrics (Ki, EC50, pActivity) for thousands of receptor-ligand pairs. This data is valuable for toxicology, drug discovery, and SAR analysis involving GPCR targets.",
+  "schema:keywords": ["GPCR", "pharmacology", "toxicology", "ligand-binding", "drug-discovery", "bioactivity"],
+  "dcterms:license": "http://creativecommons.org/licenses/by/4.0/",
+  "schema:dateCreated": "2026-01-29",
+  "schema:version": "1.0.0",
+  "schema:creator": {"@type": "schema:Organization", "schema:name": "BioBricks.ai"},
+  "dcat:distribution": [{
+    "@type": "dcat:Distribution",
+    "dcat:downloadURL": "brick/data.parquet",
+    "dcat:mediaType": "application/x-parquet"
+  }]
+}

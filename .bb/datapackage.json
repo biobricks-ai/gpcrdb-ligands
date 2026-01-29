@@ -1,0 +1,112 @@
+{
+  "@context": "http://www.w3.org/ns/csvw",
+  "tables": [{
+    "url": "brick/data.parquet",
+    "tableSchema": {
+      "columns": [
+        {
+          "name": "target_slug",
+          "titles": "Target Slug",
+          "dc:description": "GPCRdb identifier for the target receptor",
+          "datatype": "string"
+        },
+        {
+          "name": "target_accession",
+          "titles": "UniProt Accession",
+          "dc:description": "UniProt accession ID of the target",
+          "datatype": "string",
+          "propertyUrl": "http://semanticscience.org/resource/SIO_000729"
+        },
+        {
+          "name": "target_class",
+          "titles": "Target Class",
+          "dc:description": "GPCR class (e.g. Class A)",
+          "datatype": "string"
+        },
+        {
+          "name": "target_family",
+          "titles": "Target Family",
+          "dc:description": "Receptor family name",
+          "datatype": "string"
+        },
+        {
+          "name": "target_species",
+          "titles": "Species",
+          "dc:description": "Organism species name",
+          "datatype": "string"
+        },
+        {
+          "name": "target_subfamily",
+          "titles": "Target Subfamily",
+          "dc:description": "Receptor subfamily name",
+          "datatype": "string"
+        },
+        {
+          "name": "ligand_name",
+          "titles": "Ligand Name",
+          "dc:description": "Name of the ligand",
+          "datatype": "string"
+        },
+        {
+          "name": "ligand_type",
+          "titles": "Ligand Type",
+          "dc:description": "Type of ligand (e.g. small molecule, peptide)",
+          "datatype": "string"
+        },
+        {
+          "name": "smiles",
+          "titles": "SMILES",
+          "dc:description": "Simplified Molecular Input Line Entry System string",
+          "datatype": "string",
+          "propertyUrl": "http://semanticscience.org/resource/CHEMINF_000018"
+        },
+        {
+          "name": "activity_p",
+          "titles": "pActivity",
+          "dc:description": "Negative log of the activity value (e.g. pKi, pEC50)",
+          "datatype": "number"
+        },
+        {
+          "name": "activity_standard",
+          "titles": "Standard Activity Value",
+          "dc:description": "Standardized activity value (usually nM)",
+          "datatype": "number",
+          "propertyUrl": "http://purl.obolibrary.org/obo/OBI_0001927"
+        },
+        {
+          "name": "value_type",
+          "titles": "Value Type",
+          "dc:description": "Type of activity measurement (Ki, IC50, EC50)",
+          "datatype": "string"
+        },
+        {
+          "name": "assay_type",
+          "titles": "Assay Type",
+          "dc:description": "Type of assay (B: Binding, F: Functional, etc.)",
+          "datatype": "string"
+        },
+        {
+          "name": "assay_description",
+          "titles": "Assay Description",
+          "dc:description": "Description of the assay conditions",
+          "datatype": "string"
+        },
+        {
+          "name": "source",
+          "titles": "Source Database",
+          "dc:description": "Original source of the data (e.g. ChEMBL)",
+          "datatype": "string"
+        },
+        {
+          "name": "doi",
+          "titles": "DOI",
+          "dc:description": "Digital Object Identifier of the publication",
+          "datatype": "string"
+        }
+      ],
+      "primaryKey": null,
+      "aboutUrl": "http://gpcrdb.org/services/ligands/{target_slug}/"
+    }
+  }],
+  "dc:conformsTo": "http://www.w3.org/ns/csvw"
+}
