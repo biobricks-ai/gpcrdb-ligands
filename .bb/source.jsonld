@@ -1,0 +1,64 @@
+{
+  "@context": "../../context/source.context.jsonld",
+  "@type": "dcat:Dataset",
+  "@id": "https://biobricks.ai/bricks/gpcrdb-ligands",
+  "dcterms:title": "GPCRdb ligands and bioactivities",
+  "dcterms:description": "A collection of ligands and their bioactivity results (Ki, EC50, pActivity, SMILES) for G protein-coupled receptors (GPCRs), downloaded from the GPCRdb web services (gpcrdb.org/services/ligands/). GPCRdb aggregates its ligand/bioactivity data from upstream pharmacology resources, principally ChEMBL and the IUPHAR/BPS Guide to Pharmacology (GtoPdb), both of which are share-alike licensed.",
+  "dcterms:license": [
+    "https://creativecommons.org/licenses/by-sa/4.0/",
+    "https://creativecommons.org/licenses/by-sa/3.0/"
+  ],
+  "biobricks:licenseName": "CC BY-SA 4.0 (GtoPdb-derived) / CC BY-SA 3.0 (ChEMBL-derived)",
+  "biobricks:licenseClass": "share-alike",
+  "biobricks:merckCommercialUse": "conditional",
+  "biobricks:licenseEvidence": [
+    {
+      "source": "stages/01_download.py",
+      "quote": "url = \"https://gpcrdb.org/services/receptorlist/\" ... url = f\"https://gpcrdb.org/services/ligands/{entry_name}/\"",
+      "confidence": "high"
+    },
+    {
+      "source": ".bb/brick.jsonld",
+      "quote": "It aggregates data from multiple sources (e.g., ChEMBL, Guide to Pharmacology, DrugMatrix) providing chemical structures (SMILES), target information ... and activity metrics (Ki, EC50, pActivity)",
+      "confidence": "high"
+    },
+    {
+      "source": "https://docs.gpcrdb.org/",
+      "quote": "Ligands (ChEMBL, GtP, Ki db) ... Data are derived and maintained by Guide to Pharmacology",
+      "confidence": "medium"
+    },
+    {
+      "source": "https://www.guidetopharmacology.org/about.jsp",
+      "quote": "The Guide to PHARMACOLOGY database is licensed under the Open Data Commons Open Database License (ODbL). Its contents are licensed under a Creative Commons Attribution-ShareAlike 4.0 International License.",
+      "confidence": "high"
+    }
+  ],
+  "biobricks:reviewed": false,
+  "biobricks:reviewNotes": "Annotated by Claude licensing-provenance agent. The download stage pulls ligand bioactivity records from GPCRdb's REST services. The brick's own .bb/brick.jsonld and .bb/provenance.jsonld claim CC BY 4.0, but that appears to be a builder default and understates the obligations: GPCRdb documentation states the ligand/bioactivity data are derived from ChEMBL (CC BY-SA 3.0) and the Guide to Pharmacology (CC BY-SA 4.0 content + ODbL database), both SHARE-ALIKE. Under the most-restrictive-component rule the redistributable class is share-alike, hence conditional (attribution + same-license on derivatives). HUMAN REVIEW: confirm whether GPCRdb publishes its own explicit compilation license (footer/legal page could not be retrieved; site is a JS SPA) and whether any DrugMatrix-sourced records carry additional terms.",
+  "dcterms:publisher": "GPCRdb (David Gloriam group, University of Copenhagen)",
+  "dcterms:bibliographicCitation": "Kooistra AJ, et al. GPCRdb in 2021: integrating GPCR sequence, structure and function. Nucleic Acids Res. 2021 Jan 8;49(D1):D335-D343.",
+  "prov:wasDerivedFrom": [
+    {
+      "@type": "dcat:Dataset",
+      "@id": "https://gpcrdb.org/services/",
+      "dcterms:title": "GPCRdb ligand and bioactivity web services",
+      "dcterms:license": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "dcat:downloadURL": "https://gpcrdb.org/services/ligands/",
+      "dcterms:publisher": "GPCRdb Consortium"
+    },
+    {
+      "@type": "dcat:Dataset",
+      "@id": "https://www.guidetopharmacology.org/",
+      "dcterms:title": "IUPHAR/BPS Guide to Pharmacology (upstream of GPCRdb ligand data)",
+      "dcterms:license": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "dcterms:publisher": "IUPHAR/BPS"
+    },
+    {
+      "@type": "dcat:Dataset",
+      "@id": "https://www.ebi.ac.uk/chembl/",
+      "dcterms:title": "ChEMBL (upstream of GPCRdb bioactivity data)",
+      "dcterms:license": "https://creativecommons.org/licenses/by-sa/3.0/",
+      "dcterms:publisher": "EMBL-EBI"
+    }
+  ]
+}
